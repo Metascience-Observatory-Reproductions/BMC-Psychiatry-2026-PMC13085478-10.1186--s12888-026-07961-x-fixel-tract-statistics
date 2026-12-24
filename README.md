@@ -4,13 +4,14 @@
 
 - 108 of the 162 t statistics in Supplementary Tables S2, S3 and S4 (fixel-based measures FD, FC
   and FDC for 18 white-matter tracts) equal R's `set.seed(2025); z <- rnorm(200)` scaled as
-  `0.7 * z`, printed to 3 decimals. In Table S2 some cells hold `-0.7 * z`; in Table S4 every cell
-  holds `0.7 * |z|`.
+  `0.7 * z`, rounded to 3 decimals (8 are printed with a trailing zero dropped). In Table S2 some
+  cells hold `-0.7 * z`; in Table S4 every reproduced cell holds `0.7 * |z|`.
 - The p values and Cohen's d values next to them follow from the generated t: p = `2 * pt(-|t|, 58)`
   and d = `2 * t / sqrt(58)`. Together 316 cells are reproduced (108 t, 208 p and d); 8 p or d cells
   of reproduced rows in Table S2 do not follow.
 - The draws are used in increasing order from Table S2 through Table S4 (draws 0-199), as if one
-  program filled the three tables. Every reproduced cell is a non-significant result; none of the
+  program filled the three tables, except that three Table S4 FDC cells use draws 78-80 and some
+  rows repeat. Every reproduced cell is a non-significant result; none of the
   39 bold ("adjusted p-value < 0.05") t cells is reproduced.
 - The tables are presented as group comparisons of measured diffusion MRI data ("Differences in FBA
   measures between patients with BD and HC based on independent-sample T-tests with sex, age
@@ -142,12 +143,12 @@ z_index <- list(
   # FDC row MLF repeats row AF
   "S3 BD vs HC, FDC"  = c(132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 132, 143, 144, 145, 146,
                           147, 148, 149),
-  # Table S4: every cell is 0.7 * |z| (the minus signs below are exactly the draws with z < 0)
+  # Table S4: every reproduced cell is 0.7 * |z| (the minus signs below are exactly the draws with z < 0)
   "S4 MDD vs BD, FC"  = c(150, -151, -152, -153, -154, -155, NA, 156, 157, 158, 159, 160, 161, 170,
                           NA, 172, 173, 174),
   "S4 MDD vs BD, FD"  = c(NA, NA, NA, NA, NA, NA, NA, -180, 181, 182, NA, NA, NA, -186, 187, 188,
                           NA, NA),
-  # FDC rows MLF to SLF_I repeat rows AF to CG; rows SLF_II to UF reuse draws 78-80
+  # FDC rows MLF to SLF_I repeat rows AF to CG; rows SLF_II to UF use draws 78-80 (Table S2's range)
   "S4 MDD vs BD, FDC" = c(191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 191, 192, 193, 194, 195,
                           -79, -80, -81))
 

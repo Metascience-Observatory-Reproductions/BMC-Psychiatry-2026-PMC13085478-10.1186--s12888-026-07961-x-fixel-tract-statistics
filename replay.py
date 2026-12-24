@@ -16,7 +16,8 @@ PMC13085478-fba-tables-S2-S4.csv. This script regenerates, with NumPy only:
     all three printed to 3 decimals
 
 DRAWS was read off the published values (it is not predicted); checks.py shows that the draws
-it uses run in increasing order through the three tables.
+it uses run in increasing order through the three tables, apart from repeated rows and draws
+78-80 in Table S4 FDC.
 
 R's generator is implemented here from its documented algorithm (set.seed scrambling, Mersenne
 Twister, two uniforms per normal, Wichura's AS241 inverse normal); `Rscript replay.R` gives the
